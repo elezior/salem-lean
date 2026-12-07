@@ -40,9 +40,9 @@ The files were checked with Lean `v4.33.1` and Mathlib at commit
 
 ## Notes
 
-- `SalemNotPerron.lean`: the mathematical result is a remark of the preprint (30 November 2026). An independent
-  formal proof of a slightly different formulation was accepted on lefttosolve.com on 5 December 2026
-  (Aryan Poonacha).
+- `SalemNotPerron.lean`: the counterexample was obtained on 28 November 2026 and published by Timothy Alec Salem
+  in a remark of the preprint (30 November 2026). A formal proof of a slightly different formulation, obtained
+  independently, was accepted on lefttosolve.com on 5 December 2026.
 - These files are formalizations of elementary statements. The main theorems of the preprint (finiteness, gap at 1
   and limit points at every level) are not formalized.
 

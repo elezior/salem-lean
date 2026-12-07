@@ -13,9 +13,9 @@ one has `(1 - X) Q = X P - P*`, and neither `P` nor `-P` has a real root.
 
 This file contains: the definitions of Salem and Perron polynomials used here, a proof that `Q` is a Salem
 polynomial (monic, irreducible over `ℤ`, one real root `> 1`, all the other complex roots of modulus `≤ 1`, one of
-modulus `1`), and the negative answer.  The result is stated in a remark of the preprint
-doi:10.5281/zenodo.24662277 (published 30 November 2026).  An independent formal proof of a slightly different
-formulation was accepted on lefttosolve.com on 5 December 2026 (author: Aryan Poonacha).
+modulus `1`), and the negative answer.  The counterexample was obtained on 28 November 2026 and published by
+Timothy Alec Salem in a remark of the preprint doi:10.5281/zenodo.24662277 (30 November 2026).  A formal proof of
+a slightly different formulation, obtained independently, was accepted on lefttosolve.com on 5 December 2026.
 
 Author of this file: Timothy Alec Salem, with the assistance of Claude (Anthropic).
 -/
