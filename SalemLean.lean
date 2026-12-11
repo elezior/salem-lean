@@ -2,3 +2,4 @@ import SalemLean.ConstructionBound
 import SalemLean.LehmerLevelOne
 import SalemLean.SalemNotPerron
 import SalemLean.ExponentThree
+import SalemLean.LargeExponents

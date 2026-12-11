@@ -32,6 +32,8 @@ polynomial of `P`. Their roots `τ > 1` are Salem numbers.
 | | `lehmer_number_is_attained` | A real number `> 1` is a root of `L` and of the three polynomials `X^m P - P*` above (`m = 8, 4, 3`). |
 | | `fibA_reverse`, `fib_identity` | For `A = X^n (X^2 - X - 1) + η` with `η = ±1`: `A* = 1 - X - X^2 + η X^(n+2)` and `X^3 A + η A* = η (1 + η X^(n+2)) (X - 1)^2 (X + 1)`. |
 | | `fib_no_real_root_gt_one` | Hence `X^3 A + η A*` has no real root `> 1`: these polynomials give no Salem number with the exponent `3`. |
+| `SalemLean/LargeExponents.lean` | `lehmer_root_lt` | Every real root of Lehmer's polynomial is smaller than `6/5`. |
+| | `exponent_ge_nine_of_siegel` | **Assuming Siegel's theorem** (every Pisot number is at least `1.3247...`, the real root of `X^3 - X - 1`): for a Pisot polynomial `P`, every `m ≥ 9` and every real root `x > 1` of `X^m P ± P*`, `x` is at least Lehmer's number. |
 
 ## The theorem on exponents at least three: stated, not proved, in Lean
 
@@ -49,12 +51,24 @@ def ExponentThreeStatement : Prop :=
       ∀ r : ℝ, aeval r lehmer = 0 → r ≤ x
 ```
 
-It is a definition, not a theorem of this repository: **its proof is in the preprint and is not formalized.** A
-formal proof would need the theory of Dufresnoy and Pisot (1955) and lemmas of Boyd (1978), which are not in
-Mathlib, together with the exhaustive search of the preprint. What Lean checks here is listed in the table: the
-three pairs for which the bound is attained (so the statement cannot be improved), and the identity of the preprint
-(Lemma 9 there) for the polynomials met along the expansion of `1 / (1 - X - X^2)`, with its consequence. That
-the three polynomials `P` are Pisot polynomials is not proved in Lean either.
+It is a definition, not a theorem of this repository: **its proof is in the preprint and is not formalized as a
+whole.** What Lean checks is listed in the table:
+
+- **Exponents `m ≥ 9`, from Siegel's theorem** (`exponent_ge_nine_of_siegel` in `LargeExponents.lean`). The
+  statement above with `9 ≤ m` in place of `3 ≤ m` is proved under one hypothesis, `SiegelStatement`: every Pisot
+  number is at least the real root `1.3247...` of `X^3 - X - 1` (C. L. Siegel, Duke Math. J. 11 (1944)), a
+  classical theorem which is not in Mathlib. The proof combines it with Boyd's inequality
+  (`salem_construction_bound'`); this is Boyd's argument for large exponents, and `9` is the least exponent for
+  which Siegel's theorem alone suffices (for `m = 8` the bound is attained).
+- The three pairs for which the bound is attained, so that the statement cannot be improved.
+- The identity of the preprint (Lemma 9 there) for the polynomials met along the expansion of
+  `1 / (1 - X - X^2)`, with its consequence.
+
+Not formalized: the exponents `3 ≤ m ≤ 8`. The exponents `5 ≤ m ≤ 8` would follow in the same way from the
+classical list of the Pisot numbers below `1.54` (Siegel; Dufresnoy and Pisot, 1955). The exponents `4` and `3`
+need the theory of Dufresnoy and Pisot and the lemmas of Boyd (1978) used in the preprint, with its exhaustive
+search; the exponent `3` is the new part of the preprint. Not proved in Lean either: Siegel's theorem itself, and
+that the three polynomials `P` above are Pisot polynomials.
 
 The first inequality is a necessary condition in Salem's construction: a Salem number `τ` can only be produced,
 with an exponent `m ≥ 2`, from Pisot numbers `θ ≤ τ + 1 + 1/τ`, and from boundedly many exponents. A numerical
