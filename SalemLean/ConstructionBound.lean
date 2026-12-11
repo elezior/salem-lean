@@ -18,7 +18,12 @@ For `m ≥ 2` (the pairs of level 1 of the preprint cited below) this gives `θ 
 The proof is one line of mathematics: `|P*(τ) / P(τ)|` is the product of the numbers `|1 - z τ| / |τ - z|` over the
 roots `z` of `P`; each factor with `|z| < 1` is at most `1`, and the factor of `θ` is `(θ τ - 1) / (θ - τ)`.
 
-Reference: T. A. Salem, *Salem's construction at a bounded level: limit points and the gap at 1*, preprint (2026),
+Attribution.  The inequality is due to D. W. Boyd: in the form "`θ > (x ^ (m + 1) - 1) / (x ^ m - x)` implies
+`θ_m > x`" it is quoted in D. W. Boyd, *Pisot and Salem numbers in intervals of the real line*, Math. Comp. 32
+(1978), p. 1255, from his *Small Salem numbers*, Duke Math. J. 44 (1977), p. 322.  This file contributes a formal
+proof of it; no mathematical novelty is claimed for the inequality.
+
+Companion preprint: T. A. Salem, *Salem's construction at a bounded level: limit points and the gap at 1* (2026),
 doi:10.5281/zenodo.24662277.  Author of this file: Timothy Alec Salem, with the assistance of Claude (Anthropic).
 -/
 

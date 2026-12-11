@@ -26,6 +26,10 @@ with an exponent `m ≥ 2`, from Pisot numbers `θ ≤ τ + 1 + 1/τ`, and from 
 consequence, not formalized here: for `τ ≤ 1.3` it gives `m ≤ 12`, since every Pisot number is at least
 `1.3247...` (Siegel) and `(τ^14 - 1) / (τ^13 - τ) < 1.3239` on `(1, 1.3]`.
 
+This inequality is due to D. W. Boyd: it is quoted in *Pisot and Salem numbers in intervals of the real line*,
+Math. Comp. 32 (1978), p. 1255, from his *Small Salem numbers*, Duke Math. J. 44 (1977), p. 322. This repository
+contributes its formal proof; no mathematical novelty is claimed for the inequality.
+
 All theorems depend only on the standard axioms `propext`, `Classical.choice`, `Quot.sound`.
 
 ## How to check
