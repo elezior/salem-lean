@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use these Lean files, please cite this repository and the preprints listed under references."
+title: "SalemLean: Lean 4 proofs about Salem numbers and Salem's construction"
+type: software
+authors:
+  - family-names: Salem
+    given-names: Timothy Alec
+url: "https://github.com/elezior/salem-lean"
+repository-code: "https://github.com/elezior/salem-lean"
+license: Apache-2.0
+date-released: 2026-12-12
+keywords:
+  - Lean 4
+  - Mathlib
+  - Salem numbers
+  - Pisot numbers
+  - Salem's construction
+references:
+  - type: generic
+    authors:
+      - family-names: Salem
+        given-names: Timothy Alec
+    title: "Salem's construction at a bounded level: limit points and the gap at 1"
+    year: 2026
+    publisher:
+      name: Zenodo
+    doi: 10.5281/zenodo.24662277
+    notes: "Preprint"
+  - type: generic
+    authors:
+      - family-names: Salem
+        given-names: Timothy Alec
+    title: "Salem's construction with exponent at least three does not go below Lehmer's number"
+    year: 2026
+    publisher:
+      name: Zenodo
+    doi: 10.5281/zenodo.25092717
+    notes: "Preprint"

@@ -2,7 +2,8 @@
 
 Statements about Salem numbers and Salem's construction, checked by the Lean 4 proof assistant with Mathlib.
 
-Author: Timothy Alec Salem. Written with the assistance of the AI system Claude (Anthropic).
+**Author: Timothy Alec Salem.** Written with the assistance of the AI system Claude (Anthropic).
+
 Companion to two preprints:
 
 1. *Salem's construction at a bounded level: limit points and the gap at 1*,
@@ -86,4 +87,5 @@ The files were checked with Lean `v4.33.1` and Mathlib at commit
 
 ## Licence
 
-Apache 2.0, as Mathlib.
+Copyright 2026 Timothy Alec Salem. Apache 2.0, as Mathlib. Citation data: `CITATION.cff` (the "Cite this
+repository" button on GitHub).
