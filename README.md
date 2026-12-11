@@ -3,8 +3,13 @@
 Statements about Salem numbers and Salem's construction, checked by the Lean 4 proof assistant with Mathlib.
 
 Author: Timothy Alec Salem. Written with the assistance of the AI system Claude (Anthropic).
-Companion to the preprint *Salem's construction at a bounded level: limit points and the gap at 1*,
-doi:[10.5281/zenodo.24662277](https://doi.org/10.5281/zenodo.24662277).
+Companion to two preprints:
+
+1. *Salem's construction at a bounded level: limit points and the gap at 1*,
+   doi:[10.5281/zenodo.24662277](https://doi.org/10.5281/zenodo.24662277);
+2. *Salem's construction with exponent at least three does not go below Lehmer's number*,
+   doi:[10.5281/zenodo.25092717](https://doi.org/10.5281/zenodo.25092717)
+   (programs and logs: https://github.com/elezior/salem-exponent-three).
 
 ## What is proved
 
@@ -20,6 +25,35 @@ polynomial of `P`. Their roots `τ > 1` are Salem numbers.
 | `SalemLean/LehmerLevelOne.lean` | `lehmer_level_one` | `(X - 1) L = X^8 (X^3 - X - 1) - (X^3 - X - 1)*` for Lehmer's polynomial `L`. |
 | `SalemLean/SalemNotPerron.lean` | `Q_salem` | `X^4 - X^3 - X^2 - X + 1` is a Salem polynomial (irreducible, one real root `> 1`, the other roots of modulus `≤ 1`, one of modulus `1`). |
 | | `salem_does_not_force_perron` | Negative answer to MathOverflow question 140773. |
+| `SalemLean/ExponentThree.lean` | `lehmer_root_exists` | Lehmer's polynomial `L` has a real root between `1.176` and `1.177`. |
+| | `lehmer_exponent_four` | `(X - 1) L = X^4 P - P*` for `P = X^7 - X^5 - X^4 - X^3 - X^2 - X - 1`. |
+| | `lehmer_exponent_three` | `(X - 1) L = X^3 P - P*` for `P = X^8 - X^6 - 2X^5 - 2X^4 - 2X^3 - 2X^2 - 2X - 1`. |
+| | `lehmer_number_is_attained` | A real number `> 1` is a root of `L` and of the three polynomials `X^m P - P*` above (`m = 8, 4, 3`). |
+| | `fibA_reverse`, `fib_identity` | For `A = X^n (X^2 - X - 1) + η` with `η = ±1`: `A* = 1 - X - X^2 + η X^(n+2)` and `X^3 A + η A* = η (1 + η X^(n+2)) (X - 1)^2 (X + 1)`. |
+| | `fib_no_real_root_gt_one` | Hence `X^3 A + η A*` has no real root `> 1`: these polynomials give no Salem number with the exponent `3`. |
+
+## The theorem on exponents at least three: stated, not proved, in Lean
+
+The second preprint proves: *for the minimal polynomial `P` of a Pisot number and every `m ≥ 3`, every real root
+`> 1` of `X^m P + P*` or of `X^m P - P*` is at least Lehmer's number `1.17628...`; the bound is attained for
+exactly three pairs `(P, m)`.* This closes, for `m = 3`, the interval `(1, 1.1)` left open in D. W. Boyd's
+computation of 1978.
+
+`SalemLean/ExponentThree.lean` contains this theorem as a **formal statement**:
+
+```lean
+def ExponentThreeStatement : Prop :=
+  ∀ P : ℤ[X], IsPisotPolynomial P → ∀ m : ℕ, 3 ≤ m → ∀ x : ℝ, 1 < x →
+    (aeval x (X ^ m * P + P.reverse) = 0 ∨ aeval x (X ^ m * P - P.reverse) = 0) →
+      ∀ r : ℝ, aeval r lehmer = 0 → r ≤ x
+```
+
+It is a definition, not a theorem of this repository: **its proof is in the preprint and is not formalized.** A
+formal proof would need the theory of Dufresnoy and Pisot (1955) and lemmas of Boyd (1978), which are not in
+Mathlib, together with the exhaustive search of the preprint. What Lean checks here is listed in the table: the
+three pairs for which the bound is attained (so the statement cannot be improved), and the identity of the preprint
+(Lemma 9 there) for the polynomials met along the expansion of `1 / (1 - X - X^2)`, with its consequence. That
+the three polynomials `P` are Pisot polynomials is not proved in Lean either.
 
 The first inequality is a necessary condition in Salem's construction: a Salem number `τ` can only be produced,
 with an exponent `m ≥ 2`, from Pisot numbers `θ ≤ τ + 1 + 1/τ`, and from boundedly many exponents. A numerical
@@ -47,8 +81,8 @@ The files were checked with Lean `v4.33.1` and Mathlib at commit
 - `SalemNotPerron.lean`: the counterexample was obtained on 28 November 2026 and published by Timothy Alec Salem
   in a remark of the preprint (30 November 2026). A formal proof of a slightly different formulation, obtained
   independently, was accepted on lefttosolve.com on 5 December 2026.
-- These files are formalizations of elementary statements. The main theorems of the preprint (finiteness, gap at 1
-  and limit points at every level) are not formalized.
+- These files are formalizations of elementary statements. The main theorems of the two preprints (finiteness,
+  gap at 1 and limit points at every level; the bound for exponents at least three) are not formalized.
 
 ## Licence
 
