@@ -3,3 +3,4 @@ import SalemLean.LehmerLevelOne
 import SalemLean.SalemNotPerron
 import SalemLean.ExponentThree
 import SalemLean.LargeExponents
+import SalemLean.Circulant

@@ -4,13 +4,16 @@ Statements about Salem numbers and Salem's construction, checked by the Lean 4 p
 
 **Author: Timothy Alec Salem.** Written with the assistance of the AI system Claude (Anthropic).
 
-Companion to two preprints:
+Companion to three preprints:
 
 1. *Salem's construction at a bounded level: limit points and the gap at 1*,
    doi:[10.5281/zenodo.24662277](https://doi.org/10.5281/zenodo.24662277);
 2. *Salem's construction with exponent at least three does not go below Lehmer's number*,
    doi:[10.5281/zenodo.25092717](https://doi.org/10.5281/zenodo.25092717)
-   (programs and logs: https://github.com/elezior/salem-exponent-three).
+   (programs and logs: https://github.com/elezior/salem-exponent-three);
+3. *Salem's construction, root lattices and circulant polynomials*,
+   doi:[10.5281/zenodo.25122079](https://doi.org/10.5281/zenodo.25122079)
+   (programs and logs: https://github.com/elezior/salem-root-lattices).
 
 ## What is proved
 
@@ -34,6 +37,15 @@ polynomial of `P`. Their roots `τ > 1` are Salem numbers.
 | | `fib_no_real_root_gt_one` | Hence `X^3 A + η A*` has no real root `> 1`: these polynomials give no Salem number with the exponent `3`. |
 | `SalemLean/LargeExponents.lean` | `lehmer_root_lt` | Every real root of Lehmer's polynomial is smaller than `6/5`. |
 | | `exponent_ge_nine_of_siegel` | **Assuming Siegel's theorem** (every Pisot number is at least `1.3247...`, the real root of `X^3 - X - 1`): for a Pisot polynomial `P`, every `m ≥ 9` and every real root `x > 1` of `X^m P ± P*`, `x` is at least Lehmer's number. |
+| `SalemLean/Circulant.lean` | `lehmerPenta_eq` | `X^12 - X^7 - X^6 - X^5 + 1` is Lehmer's polynomial times `X^2 - X + 1` (the circulant polynomial of Lehmer's number). |
+| | `circulant_bound_is_attained` | Every real root of Lehmer's polynomial is a root of `X^12 + 1 - (X^5 + X^6 + X^7)`. |
+| | `sum_cos_gt_one` | If `2π² ∑ xᵢ² < s - 1` then `∑ cos(2π xᵢ) > 1` (the analytic step of the bound on the order `q`). |
+| | `twist_generating_function` | `a - a(a - 2)/(a - 1) = a/(a - 1)` and `a/(a - 1) - 1 = 1/(a - 1)` (the generating function of the reflected isometry). |
+
+`SalemLean/Circulant.lean` also contains `CirculantStatement`: Theorem 17 of the third preprint (circulant
+polynomials with at most eight terms have `q ≤ 30` and a Salem number at least Lehmer's number) written as a
+proposition. It is a definition: the proof (Minkowski's theorem and an exact enumeration of 393 polynomials) is in
+the preprint and is not formalized.
 
 ## The theorem on exponents at least three: stated, not proved, in Lean
 
