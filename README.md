@@ -4,6 +4,8 @@ Statements about Salem numbers and Salem's construction, checked by the Lean 4 p
 
 **Author: Timothy Alec Salem.** Written with the assistance of the AI system Claude (Anthropic).
 
+Archived snapshot of 12 December 2026 (commit 962015b): [doi:10.5281/zenodo.25123123](https://doi.org/10.5281/zenodo.25123123).
+
 Companion to three preprints:
 
 1. *Salem's construction at a bounded level: limit points and the gap at 1*,
