@@ -54,6 +54,14 @@ def CirculantStatement : Prop :=
     HasPositivityProperty q A →
       q ≤ 30 ∧ ∀ x : ℝ, 1 < x → x ^ q + 1 - ∑ a ∈ A, x ^ a = 0 → ∀ r : ℝ, aeval r lehmer = 0 → r ≤ x
 
+/-- **Open question** (Question 19 of the preprint, for coefficients `0` and `-1`): the same conclusion without
+the bound `|A| ≤ 8` on the number of terms.  This is a definition; it is not known whether the proposition holds.
+It is implied by the conjecture that Lehmer's number is the smallest Salem number. -/
+def CirculantQuestion : Prop :=
+  ∀ (q : ℕ) (A : Finset ℕ), 2 ≤ q → (∀ a ∈ A, 0 < a ∧ a < q ∧ q - a ∈ A) → 3 ≤ A.card →
+    HasPositivityProperty q A →
+      ∀ x : ℝ, 1 < x → x ^ q + 1 - ∑ a ∈ A, x ^ a = 0 → ∀ r : ℝ, aeval r lehmer = 0 → r ≤ x
+
 /-! ## Lehmer's number -/
 
 /-- The polynomial `X ^ 12 - X ^ 7 - X ^ 6 - X ^ 5 + 1`. -/

@@ -45,7 +45,7 @@ polynomial of `P`. Their roots `τ > 1` are Salem numbers.
 `SalemLean/Circulant.lean` also contains `CirculantStatement`: Theorem 17 of the third preprint (circulant
 polynomials with at most eight terms have `q ≤ 30` and a Salem number at least Lehmer's number) written as a
 proposition. It is a definition: the proof (Minkowski's theorem and an exact enumeration of 393 polynomials) is in
-the preprint and is not formalized.
+the preprint and is not formalized. `CirculantQuestion` is the same statement without the bound on the number of terms: an open question.
 
 ## The theorem on exponents at least three: stated, not proved, in Lean
 
