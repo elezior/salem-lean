@@ -16,6 +16,8 @@ Let `q ≥ 2` and `w : {1, …, q - 1} → ℕ` with `w (q - a) = w a`, `∑ w a
 * `UnsignedStatement`: Theorem 1 of the preprint written as a proposition.  **It is a definition, not a theorem
   of this file.**  Its proof is in the preprint and is not formalized as a whole.
 
+* `CirculantQuestionGeneral`: the question which remains open (coefficients of any signs), as a definition.
+
 * Proved here, and checked by the Lean kernel, the arithmetic steps of that proof:
   - `triangle_identity`, `triangle_inequality`, `q_bound`: Lemma 6 (the count of triangles): from the
     Cauchy–Schwarz inequality `M₂² ≤ M₁ M₃` to `q (D₂ - 4) ≤ (D₂ - 4) (4 D₂ + 10) + 36`;
@@ -53,6 +55,25 @@ def UnsignedStatement : Prop :=
     3 ≤ ∑ a ∈ Finset.Ioo 0 q, w a → HasWeightedPositivity q w →
       ∀ x : ℝ, 1 < x → x ^ q + 1 - ∑ a ∈ Finset.Ioo 0 q, (w a : ℝ) * x ^ a = 0 →
         (203 / 200 : ℝ) < x ∧ ∀ r : ℝ, aeval r lehmer = 0 → r ≤ x
+
+/-! ## The question which remains open -/
+
+/-- The positivity property for a symmetric sequence of integers `ψ (1), …, ψ (q - 1)` of any signs, that is,
+for `Ψ = 1 + ∑ ψ a * X ^ a + X ^ q`: `Ψ(ω) ≥ 0` at the `q`-th roots of unity `ω ≠ 1`, and `Ψ(1) < 0`. -/
+def HasGeneralPositivity (q : ℕ) (ψ : ℕ → ℤ) : Prop :=
+  (∀ k : ℕ, ¬ q ∣ k →
+      0 ≤ 2 + ∑ a ∈ Finset.Ioo 0 q, (ψ a : ℝ) * Real.cos (2 * Real.pi * k * a / q)) ∧
+    2 + ∑ a ∈ Finset.Ioo 0 q, ψ a < 0
+
+/-- **Open question** (Question 19 of the preprint doi:10.5281/zenodo.25122079 in its general form; open on
+12 December 2026): for every `Ψ = 1 + ∑ ψ a * X ^ a + X ^ q` with the positivity property, every real root
+`x > 1` of `Ψ` is at least Lehmer's number.  This is a definition; it is not known whether the proposition
+holds.  It is proved in the preprint doi:10.5281/zenodo.25125829 when no `ψ a` is positive (`UnsignedStatement`),
+and it is implied by the conjecture that Lehmer's number is the smallest Salem number. -/
+def CirculantQuestionGeneral : Prop :=
+  ∀ (q : ℕ) (ψ : ℕ → ℤ), 2 ≤ q → (∀ a, 0 < a → a < q → ψ (q - a) = ψ a) → HasGeneralPositivity q ψ →
+    ∀ x : ℝ, 1 < x → 1 + ∑ a ∈ Finset.Ioo 0 q, (ψ a : ℝ) * x ^ a + x ^ q = 0 →
+      ∀ r : ℝ, aeval r lehmer = 0 → r ≤ x
 
 /-! ## Lemma 6: the count of triangles -/
 

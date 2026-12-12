@@ -61,7 +61,9 @@ the preprint and is not formalized. `CirculantQuestion` is the same statement wi
 `SalemLean/Unsigned.lean` contains `UnsignedStatement`: Theorem 1 of the fourth preprint (every circulant polynomial
 without positive coefficient, with integer weights of any size and any number of terms, has its Salem number larger than
 `203/200` and at least Lehmer's number) written as a proposition. It is a definition: the proof is in the preprint and is
-not formalized as a whole. What Lean checks are the arithmetic steps listed in the table.
+not formalized as a whole. What Lean checks are the arithmetic steps listed in the table. The same file contains
+`CirculantQuestionGeneral`: the question which remains open, for coefficients of any signs (some coefficient equal to
+`+1`), written as a definition.
 
 ## The theorem on exponents at least three: stated, not proved, in Lean
 
