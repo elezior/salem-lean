@@ -6,7 +6,7 @@ Statements about Salem numbers and Salem's construction, checked by the Lean 4 p
 
 Archived snapshot of 12 December 2026 (commit 962015b): [doi:10.5281/zenodo.25123123](https://doi.org/10.5281/zenodo.25123123).
 
-Companion to three preprints:
+Companion to four preprints:
 
 1. *Salem's construction at a bounded level: limit points and the gap at 1*,
    doi:[10.5281/zenodo.24662277](https://doi.org/10.5281/zenodo.24662277);
@@ -15,7 +15,10 @@ Companion to three preprints:
    (programs and logs: https://github.com/elezior/salem-exponent-three);
 3. *Salem's construction, root lattices and circulant polynomials*,
    doi:[10.5281/zenodo.25122079](https://doi.org/10.5281/zenodo.25122079)
-   (programs and logs: https://github.com/elezior/salem-root-lattices).
+   (programs and logs: https://github.com/elezior/salem-root-lattices);
+4. *Circulant polynomials without positive coefficients and Lehmer's number*,
+   doi:[10.5281/zenodo.25125829](https://doi.org/10.5281/zenodo.25125829)
+   (programs and logs: https://github.com/elezior/salem-circulant-lehmer).
 
 ## What is proved
 
@@ -43,11 +46,22 @@ polynomial of `P`. Their roots `τ > 1` are Salem numbers.
 | | `circulant_bound_is_attained` | Every real root of Lehmer's polynomial is a root of `X^12 + 1 - (X^5 + X^6 + X^7)`. |
 | | `sum_cos_gt_one` | If `2π² ∑ xᵢ² < s - 1` then `∑ cos(2π xᵢ) > 1` (the analytic step of the bound on the order `q`). |
 | | `twist_generating_function` | `a - a(a - 2)/(a - 1) = a/(a - 1)` and `a/(a - 1) - 1 = 1/(a - 1)` (the generating function of the reflected isometry). |
+| `SalemLean/Unsigned.lean` | `triangle_identity`, `triangle_inequality`, `q_bound` | The count of triangles (Lemma 6 of the fourth preprint): from `M₂² ≤ M₁ M₃` to `q (D - 4) ≤ (D - 4)(4D + 10) + 36`. |
+| | `sum_le_sum_mul_cosh` | `∑ w a ≤ ∑ w a cosh(y a)` for non-negative weights (Lemma 5 (b)). |
+| | `discriminant_of_nonneg`, `localPhi_expand` | The last step of the local lemma (Lemma 7) and formula (4) for its polynomial `Φ`. |
+| | `escape_small_A`, `escape_large_A`, `escape_small_B`, `escape_large_B` | `Φ > 0` at all escape states for `(N, δ, K) = (33, 0, 5)` and `(58, 2, 7)` (Lemma 9). |
+| | `budget_two`, `budget_next`, `budget_next_B`, `eta_bound` | The numerical constants of the proof, for `τ₀ = 203/200`. |
+| | `case_one_impossible`, `case_two_impossible` | The two final contradictions of the proof of Theorem 1. |
 
 `SalemLean/Circulant.lean` also contains `CirculantStatement`: Theorem 17 of the third preprint (circulant
 polynomials with at most eight terms have `q ≤ 30` and a Salem number at least Lehmer's number) written as a
 proposition. It is a definition: the proof (Minkowski's theorem and an exact enumeration of 393 polynomials) is in
-the preprint and is not formalized. `CirculantQuestion` is the same statement without the bound on the number of terms: an open question.
+the preprint and is not formalized. `CirculantQuestion` is the same statement without the bound on the number of terms; it was an open question on 12 December 2026 and is answered positively by the fourth preprint (for polynomials without positive coefficient, which is the case of `CirculantQuestion`).
+
+`SalemLean/Unsigned.lean` contains `UnsignedStatement`: Theorem 1 of the fourth preprint (every circulant polynomial
+without positive coefficient, with integer weights of any size and any number of terms, has its Salem number larger than
+`203/200` and at least Lehmer's number) written as a proposition. It is a definition: the proof is in the preprint and is
+not formalized as a whole. What Lean checks are the arithmetic steps listed in the table.
 
 ## The theorem on exponents at least three: stated, not proved, in Lean
 
@@ -110,7 +124,7 @@ The files were checked with Lean `v4.33.1` and Mathlib at commit
 - `SalemNotPerron.lean`: the counterexample was obtained on 28 November 2026 and published by Timothy Alec Salem
   in a remark of the preprint (30 November 2026). A formal proof of a slightly different formulation, obtained
   independently, was accepted on lefttosolve.com on 5 December 2026.
-- These files are formalizations of elementary statements. The main theorems of the two preprints (finiteness,
+- These files are formalizations of elementary statements. The main theorems of the preprints (finiteness,
   gap at 1 and limit points at every level; the bound for exponents at least three) are not formalized.
 
 ## Licence
