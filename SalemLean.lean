@@ -6,3 +6,4 @@ import SalemLean.LargeExponents
 import SalemLean.Circulant
 import SalemLean.Unsigned
 import SalemLean.Folding
+import SalemLean.TwoExponents

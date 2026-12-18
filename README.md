@@ -6,7 +6,7 @@ Statements about Salem numbers and Salem's construction, checked by the Lean 4 p
 
 Archived snapshots of 12 December 2026: commit 962015b, [doi:10.5281/zenodo.25123123](https://doi.org/10.5281/zenodo.25123123); commit 04be566 (with `Unsigned.lean`), [doi:10.5281/zenodo.25126042](https://doi.org/10.5281/zenodo.25126042). Snapshot of 18 December 2026: commit 8638d61 (with `Folding.lean`), [doi:10.5281/zenodo.25378145](https://doi.org/10.5281/zenodo.25378145).
 
-Companion to five preprints:
+Companion to six preprints:
 
 1. *Salem's construction at a bounded level: limit points and the gap at 1*,
    doi:[10.5281/zenodo.24662277](https://doi.org/10.5281/zenodo.24662277);
@@ -21,7 +21,10 @@ Companion to five preprints:
    (programs and logs: https://github.com/elezior/salem-circulant-lehmer);
 5. *Salem's construction with exponent two: reflections and the twist of a pair*,
    doi:[10.5281/zenodo.25377800](https://doi.org/10.5281/zenodo.25377800)
-   (programs and logs: https://github.com/elezior/salem-twist).
+   (programs and logs: https://github.com/elezior/salem-twist);
+6. *Salem's construction: the exponents one and two of a Pisot polynomial*,
+   doi:[10.5281/zenodo.25382987](https://doi.org/10.5281/zenodo.25382987)
+   (program and logs: https://github.com/elezior/salem-two-exponents).
 
 ## What is proved
 
@@ -59,6 +62,9 @@ polynomial of `P`. Their roots `τ > 1` are Salem numbers.
 | | `fold_path_one`, `fold_path_two` | The same for a path with one or two mirrors: the reflected path has the same length. |
 | | `pow_two_lt`, `pow_ten_lt`, `pow_eighteen_lt`, `pow_thirtytwo_lt` | `(203/200)^2 < 1.1762`, `(203/200)^10 < 1.1762`, `(203/200)^18 < 1.3247`, `(203/200)^32 < 1.6104`. |
 | | `plastic_gt`, `golden_gt`, `trace_seven` | Every real root of `x^3 = x + 1` is larger than `1.3247`; `1.6104 < (1 + √5)/2`; if `x ≥ 1` and `7x ≤ x² + 1` then `x > 6.85`. |
+| `SalemLean/TwoExponents.lean` | `S_succ` | In a commutative ring: `x^(m+1) P + Q = x (x^m P + Q) + Q (1 - x)` (consecutive exponents of Salem's construction, `Q` in the place of `± P*`). |
+| | `psi_identity` | `(x P + Q) - x (1 - x) P = x^2 P + Q`: the identity between the exponents 1 and 2, cleared of denominators. |
+| | `phi_one_lt`, `quadratic_unit_ge` | If `0 ≤ A ≤ 1` and `t < 3` then `2 (1 - A) + A t < 3`; if `x ≥ 1` and `3 x ≤ x² + 1` then `x ≥ 2.618`. |
 
 `SalemLean/Circulant.lean` also contains `CirculantStatement`: Theorem 17 of the third preprint (circulant
 polynomials with at most eight terms have `q ≤ 30` and a Salem number at least Lehmer's number) written as a
