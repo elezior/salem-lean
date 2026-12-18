@@ -97,7 +97,7 @@ preprint are not formalized.
 `SalemLean/Words.lean` belongs to the seventh preprint (*Salem's construction with exponent two: the equation of a
 word and families of mirrors*, 19 December 2026, [doi:10.5281/zenodo.25390906](https://doi.org/10.5281/zenodo.25390906),
 https://github.com/elezior/salem-words), which gives an equation for the eigenvalues of such a word and reduces the
-open question for the exponent 2 to two kinds of finite configurations of roots. Lean checks the algebraic step of
+open question for the exponent 2 to one kind of finite configurations of roots (two orbits; version 2 of that preprint). Lean checks the algebraic step of
 the equation, the form of the equation for two orbits and the numerical inequalities; the theorems of that preprint
 are not formalized.
 
