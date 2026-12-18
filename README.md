@@ -70,6 +70,11 @@ polynomial of `P`. Their roots `τ > 1` are Salem numbers.
 | | `q_formula`, `local_expand`, `locDisc_zero`, `locDisc_two` | The two expressions of `q(t)`, the expansion `2N(N-2) q(t) + ((k₁+2)t + δk₁)² = A₂ t² - A₁ t + A₀`, and the discriminant for `δ = 0` and `δ = 2`. |
 | | `escape_small_a`, `escape_large_a`, `escape_small_b`, `escape_large_b` | `A₁ > 0` and `A₁² > 4 A₂ A₀` at all escape states for `(N, δ, K) = (35, 0, 5)` and `(60, 2, 7)` (Lemma 12). |
 | | `budget_first`, `budget_second` | `(203/200)^35 < 2` and `(203/200)^60 (1 - (200/203)^35) < 1`. |
+| `SalemLean/Words.lean` | `word_equation_one` | One letter: if `s_ρ σ ξ = λ ξ` and `R` inverts `λ - σ` on the left, then `(1 + ⟨ρ, σ R ρ⟩) ⟨σ ξ, ρ⟩ = 0` (Theorem 1 of the seventh preprint for one letter, over any field). |
+| | `word_equation` | The algebraic step of that theorem for `k` letters: from `t_j = ⟨σ ξ - Σ_{i>j} t_i ρ_i, ρ_j⟩` and `σ ξ - Σ t_i ρ_i = λ ξ` it follows that `Σ_i T_ji t_i = 0`, with `T_ji = δ_ji + ⟨ρ_j, σ R ρ_i⟩ + [j < i] ⟨ρ_j, ρ_i⟩`. |
+| | `two_orbit_equation` | The determinant `T₁₁ T₂₂ - T₁₂ T₂₁` of two letters with periodic sequences vanishes iff `Ψ₁ Ψ₂ (1 - x^e)² = V W (1 - x^d₁)(1 - x^d₂)`. |
+| | `pow_sixtyfour_lt`, `golden_sq_gt`, `pow_129_lt`, `trace_bound_gt` | `(203/200)^64 < 2.594 < (3 + √5)/2` and `(203/200)^129 < 6.85 < (7 + 3√5)/2`. |
+| | `golden_sq`, `golden_add_inv`, `alpha_two_orbits` | For `s = (1 + √5)/2`: `s² = (3 + √5)/2` and `s + 1/s = √5`; for integers `0 ≤ D₁, D₂ ≤ 2` and `X > (2 - D₁)(2 - D₂)`: `√5 ≤ (D₁ + D₂)/2 + √((D₁ - D₂)²/4 + X)`. |
 
 `SalemLean/Circulant.lean` also contains `CirculantStatement`: Theorem 17 of the third preprint (circulant
 polynomials with at most eight terms have `q ≤ 30` and a Salem number at least Lehmer's number) written as a
@@ -88,6 +93,13 @@ reflections along its axis and proves that deleting reflections never increases 
 number of a pair with exponent 2 is at least Lehmer's number when its "twist" is at most 32. Lean checks the
 metric lemma behind the deletion of one or two reflections and the numerical inequalities; the theorems of that
 preprint are not formalized.
+
+`SalemLean/Words.lean` belongs to the seventh preprint (*Salem's construction with exponent two: the equation of a
+word and families of mirrors*, 19 December 2026, [doi:10.5281/zenodo.25390906](https://doi.org/10.5281/zenodo.25390906),
+https://github.com/elezior/salem-words), which gives an equation for the eigenvalues of such a word and reduces the
+open question for the exponent 2 to two kinds of finite configurations of roots. Lean checks the algebraic step of
+the equation, the form of the equation for two orbits and the numerical inequalities; the theorems of that preprint
+are not formalized.
 
 ## The theorem on exponents at least three: stated, not proved, in Lean
 
