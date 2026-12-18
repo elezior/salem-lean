@@ -24,7 +24,8 @@ Companion to six preprints:
    (programs and logs: https://github.com/elezior/salem-twist);
 6. *Salem's construction: the exponents one and two of a Pisot polynomial*,
    doi:[10.5281/zenodo.25382987](https://doi.org/10.5281/zenodo.25382987)
-   (program and logs: https://github.com/elezior/salem-two-exponents).
+   (programs and logs: https://github.com/elezior/salem-two-exponents; version 2 of 18 December 2026: reduction of the
+   exponent 2 to the pairs of mass at least 1/2).
 
 ## What is proved
 
@@ -65,6 +66,10 @@ polynomial of `P`. Their roots `τ > 1` are Salem numbers.
 | `SalemLean/TwoExponents.lean` | `S_succ` | In a commutative ring: `x^(m+1) P + Q = x (x^m P + Q) + Q (1 - x)` (consecutive exponents of Salem's construction, `Q` in the place of `± P*`). |
 | | `psi_identity` | `(x P + Q) - x (1 - x) P = x^2 P + Q`: the identity between the exponents 1 and 2, cleared of denominators. |
 | | `phi_one_lt`, `quadratic_unit_ge` | If `0 ≤ A ≤ 1` and `t < 3` then `2 (1 - A) + A t < 3`; if `x ≥ 1` and `3 x ≤ x² + 1` then `x ≥ 2.618`. |
+| | `reverse_cauchy_schwarz`, `local_step`, `discriminant_le` | Version 2 of the sixth preprint, local lemma for mass less than 1/2 (Lemma 10): from the reverse Cauchy–Schwarz inequality to `A₂ t² - A₁ t + A₀ ≥ 0` and to `A₁² ≤ 4 A₂ A₀`. |
+| | `q_formula`, `local_expand`, `locDisc_zero`, `locDisc_two` | The two expressions of `q(t)`, the expansion `2N(N-2) q(t) + ((k₁+2)t + δk₁)² = A₂ t² - A₁ t + A₀`, and the discriminant for `δ = 0` and `δ = 2`. |
+| | `escape_small_a`, `escape_large_a`, `escape_small_b`, `escape_large_b` | `A₁ > 0` and `A₁² > 4 A₂ A₀` at all escape states for `(N, δ, K) = (35, 0, 5)` and `(60, 2, 7)` (Lemma 12). |
+| | `budget_first`, `budget_second` | `(203/200)^35 < 2` and `(203/200)^60 (1 - (200/203)^35) < 1`. |
 
 `SalemLean/Circulant.lean` also contains `CirculantStatement`: Theorem 17 of the third preprint (circulant
 polynomials with at most eight terms have `q ≤ 30` and a Salem number at least Lehmer's number) written as a
