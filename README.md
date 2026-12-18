@@ -19,8 +19,9 @@ Companion to five preprints:
 4. *Circulant polynomials without positive coefficients and Lehmer's number*,
    doi:[10.5281/zenodo.25125829](https://doi.org/10.5281/zenodo.25125829)
    (programs and logs: https://github.com/elezior/salem-circulant-lehmer);
-5. *Salem's construction with exponent two: reflections and the twist of a pair* (18 December 2026),
-   paper, programs and logs: https://github.com/elezior/salem-twist.
+5. *Salem's construction with exponent two: reflections and the twist of a pair*,
+   doi:[10.5281/zenodo.25377801](https://doi.org/10.5281/zenodo.25377801)
+   (programs and logs: https://github.com/elezior/salem-twist).
 
 ## What is proved
 

@@ -4,7 +4,7 @@ import Mathlib
 # Folding along the axis, and the constants of the twist theorem
 
 Companion to the preprint: T. A. Salem, *Salem's construction with exponent two: reflections and the twist of
-a pair* (18 December 2026), https://github.com/elezior/salem-twist.
+a pair* (18 December 2026), doi:10.5281/zenodo.25377801, https://github.com/elezior/salem-twist.
 
 In that preprint the isometry `U` of the lattice of a pair is written `s_ρ₁ ⋯ s_ρₖ σ` along its axis, where the
 `s_ρ` are reflections in walls of a chamber and `σ` preserves the chamber, and it is proved that deleting
