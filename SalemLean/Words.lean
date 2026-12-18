@@ -23,7 +23,7 @@ Proved here and checked by the Lean kernel:
   `t_j = ⟨σ ξ - Σ_{i > j} t_i ρ_i, ρ_j⟩` for all `j` (this is what the successive reflections give) and
   `σ ξ - Σ_i t_i ρ_i = λ ξ`, then `Σ_i T_ji t_i = 0` for every `j`, with `T` in the resolvent form above.
 * `two_orbit_equation`: for two letters with periodic sequences the determinant `T₁₁ T₂₂ - T₁₂ T₂₁` vanishes
-  if and only if `Ψ₁ Ψ₂ (1 - x^e)² = V W (1 - x^d₁)(1 - x^d₂)` (equation (4) of the preprint).
+  if and only if `Ψ₁ Ψ₂ (1 - x^e)² = V W (1 - x^d₁)(1 - x^d₂)` (equation (3) of the preprint).
 * The numerical inequalities used in the proof of Theorem 6 of the preprint:
   - `pow_sixtyfour_lt` and `golden_sq_gt`: `(203/200)^64 < 2.594 < (3 + √5)/2`;
   - `pow_129_lt` and `trace_bound_gt`: `(203/200)^129 < 6.85 < (7 + 3√5)/2`;
@@ -87,7 +87,7 @@ theorem word_equation {k : ℕ} (B : V →ₗ[K] V →ₗ[K] K) (hB : ∀ a b, B
   rw [e1, e2]
   linear_combination h4
 
-/-- Two letters with periodic sequences: the determinant of `T` vanishes if and only if equation (4) holds.
+/-- Two letters with periodic sequences: the determinant of `T` vanishes if and only if equation (3) holds.
 Here `P₁ = Ψ₁(x)`, `P₂ = Ψ₂(x)`, `v = V(x)`, `w = x^e V(1/x)`, `a = 1 - x^d₁`, `b = 1 - x^d₂`, `c = 1 - x^e`. -/
 theorem two_orbit_equation (P₁ P₂ v w a b c : K) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) :
     (P₁ / a) * (P₂ / b) - (-(v / c)) * (-(w / c)) = 0 ↔ P₁ * P₂ * c ^ 2 = v * w * (a * b) := by
