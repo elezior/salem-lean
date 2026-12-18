@@ -4,7 +4,7 @@ Statements about Salem numbers and Salem's construction, checked by the Lean 4 p
 
 **Author: Timothy Alec Salem.** Written with the assistance of the AI system Claude (Anthropic).
 
-Archived snapshots of 12 December 2026: commit 962015b, [doi:10.5281/zenodo.25123123](https://doi.org/10.5281/zenodo.25123123); commit 04be566 (with `Unsigned.lean`), [doi:10.5281/zenodo.25126042](https://doi.org/10.5281/zenodo.25126042).
+Archived snapshots of 12 December 2026: commit 962015b, [doi:10.5281/zenodo.25123123](https://doi.org/10.5281/zenodo.25123123); commit 04be566 (with `Unsigned.lean`), [doi:10.5281/zenodo.25126042](https://doi.org/10.5281/zenodo.25126042). Snapshot of 18 December 2026: commit 8638d61 (with `Folding.lean`), [doi:10.5281/zenodo.25378145](https://doi.org/10.5281/zenodo.25378145).
 
 Companion to five preprints:
 
@@ -20,7 +20,7 @@ Companion to five preprints:
    doi:[10.5281/zenodo.25125829](https://doi.org/10.5281/zenodo.25125829)
    (programs and logs: https://github.com/elezior/salem-circulant-lehmer);
 5. *Salem's construction with exponent two: reflections and the twist of a pair*,
-   doi:[10.5281/zenodo.25377801](https://doi.org/10.5281/zenodo.25377801)
+   doi:[10.5281/zenodo.25377800](https://doi.org/10.5281/zenodo.25377800)
    (programs and logs: https://github.com/elezior/salem-twist).
 
 ## What is proved
