@@ -5,3 +5,4 @@ import SalemLean.ExponentThree
 import SalemLean.LargeExponents
 import SalemLean.Circulant
 import SalemLean.Unsigned
+import SalemLean.Folding

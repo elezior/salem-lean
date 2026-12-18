@@ -6,7 +6,7 @@ Statements about Salem numbers and Salem's construction, checked by the Lean 4 p
 
 Archived snapshots of 12 December 2026: commit 962015b, [doi:10.5281/zenodo.25123123](https://doi.org/10.5281/zenodo.25123123); commit 04be566 (with `Unsigned.lean`), [doi:10.5281/zenodo.25126042](https://doi.org/10.5281/zenodo.25126042).
 
-Companion to four preprints:
+Companion to five preprints:
 
 1. *Salem's construction at a bounded level: limit points and the gap at 1*,
    doi:[10.5281/zenodo.24662277](https://doi.org/10.5281/zenodo.24662277);
@@ -18,7 +18,9 @@ Companion to four preprints:
    (programs and logs: https://github.com/elezior/salem-root-lattices);
 4. *Circulant polynomials without positive coefficients and Lehmer's number*,
    doi:[10.5281/zenodo.25125829](https://doi.org/10.5281/zenodo.25125829)
-   (programs and logs: https://github.com/elezior/salem-circulant-lehmer).
+   (programs and logs: https://github.com/elezior/salem-circulant-lehmer);
+5. *Salem's construction with exponent two: reflections and the twist of a pair* (18 December 2026),
+   paper, programs and logs: https://github.com/elezior/salem-twist.
 
 ## What is proved
 
@@ -52,6 +54,10 @@ polynomial of `P`. Their roots `τ > 1` are Salem numbers.
 | | `escape_small_A`, `escape_large_A`, `escape_small_B`, `escape_large_B` | `Φ > 0` at all escape states for `(N, δ, K) = (33, 0, 5)` and `(58, 2, 7)` (Lemma 9). |
 | | `budget_two`, `budget_next`, `budget_next_B`, `eta_bound` | The numerical constants of the proof, for `τ₀ = 203/200`. |
 | | `case_one_impossible`, `case_two_impossible` | The two final contradictions of the proof of Theorem 1. |
+| `SalemLean/Folding.lean` | `fold_one` | In a metric space, if an isometry `s` fixes `m`, then `s ∘ g` moves `m` exactly as far as `g` does (the folding lemma of the fifth preprint, for one mirror). |
+| | `fold_path_one`, `fold_path_two` | The same for a path with one or two mirrors: the reflected path has the same length. |
+| | `pow_two_lt`, `pow_ten_lt`, `pow_eighteen_lt`, `pow_thirtytwo_lt` | `(203/200)^2 < 1.1762`, `(203/200)^10 < 1.1762`, `(203/200)^18 < 1.3247`, `(203/200)^32 < 1.6104`. |
+| | `plastic_gt`, `golden_gt`, `trace_seven` | Every real root of `x^3 = x + 1` is larger than `1.3247`; `1.6104 < (1 + √5)/2`; if `x ≥ 1` and `7x ≤ x² + 1` then `x > 6.85`. |
 
 `SalemLean/Circulant.lean` also contains `CirculantStatement`: Theorem 17 of the third preprint (circulant
 polynomials with at most eight terms have `q ≤ 30` and a Salem number at least Lehmer's number) written as a
@@ -64,6 +70,12 @@ without positive coefficient, with integer weights of any size and any number of
 not formalized as a whole. What Lean checks are the arithmetic steps listed in the table. The same file contains
 `CirculantQuestionGeneral`: the question which remains open, for coefficients of any signs (some coefficient equal to
 `+1`), written as a definition.
+
+`SalemLean/Folding.lean` belongs to the fifth preprint, which writes the isometry of a pair as a word of
+reflections along its axis and proves that deleting reflections never increases the Salem number; hence the Salem
+number of a pair with exponent 2 is at least Lehmer's number when its "twist" is at most 32. Lean checks the
+metric lemma behind the deletion of one or two reflections and the numerical inequalities; the theorems of that
+preprint are not formalized.
 
 ## The theorem on exponents at least three: stated, not proved, in Lean
 
