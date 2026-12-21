@@ -75,6 +75,13 @@ polynomial of `P`. Their roots `τ > 1` are Salem numbers.
 | | `two_orbit_equation` | The determinant `T₁₁ T₂₂ - T₁₂ T₂₁` of two letters with periodic sequences vanishes iff `Ψ₁ Ψ₂ (1 - x^e)² = V W (1 - x^d₁)(1 - x^d₂)`. |
 | | `pow_sixtyfour_lt`, `golden_sq_gt`, `pow_129_lt`, `trace_bound_gt` | `(203/200)^64 < 2.594 < (3 + √5)/2` and `(203/200)^129 < 6.85 < (7 + 3√5)/2`. |
 | | `golden_sq`, `golden_add_inv`, `alpha_two_orbits` | For `s = (1 + √5)/2`: `s² = (3 + √5)/2` and `s + 1/s = √5`; for integers `0 ≤ D₁, D₂ ≤ 2` and `X > (2 - D₁)(2 - D₂)`: `√5 ≤ (D₁ + D₂)/2 + √((D₁ - D₂)²/4 + X)`. |
+| `SalemLean/ExponentTwo.lean` | `four_sinh_sq`, `tanh_half`, `tanh_pow`, `four_sinh_sq_r` | `4 sinh²(l/2) = (eˡ - 1)²/eˡ`, `tanh(l/2) = (eˡ - 1)/(eˡ + 1)`; for `r = 203/200`, `l₀ = log r`: `tanh(n l₀/2) = (rⁿ - 1)/(rⁿ + 1)` and `4 sinh²(l₀/2) = 9/40600` (eighth preprint, proof of Theorem 4). |
+| | `pow_80_lt`, `beta_gt` | `(203/200)^80 < 3.3`; if `t ≥ 1` and `t + 1/t ≥ 1 + √2` then `t² > 3.5` (Lemma 6: the twist is at least 81 when an orbit has `D₁ = 2`). |
+| | `structure_numbers`, `structure_mono` | `K T/(T - 2K)` decreases in `T`; its values `520/49 < 10.62`, `325/55 < 6`, `648/65 < 10` (Lemma 7). |
+| | `pow_65_gt`, `pow_9_gt`, `dense_G`, `dense_ratio`, `dense_square`, `tanh_one`, `tanh_two`, `mobius_mono`, `dense_first`, `dense_second` | The numbers of the dense case: `r^65 > 2.63`, `r^9 > 1.1433`, `(203/3)(1 - 1/2.63) > 41.9`, `10.62/41.9 < 0.254`, `(1 - 0.254)² > 0.556`, and `0.556 · tanh · tanh > 9/40600` in the two cases of the proof. |
+| | `few_points_quad`, `few_points_algebra`, `few_points_zero`, `few_points_three` | The algebra of Lemma 10 (few points): `x² ≤ (κ - S)x + Sκ` on `[-S, κ]`, the division by `S`, and the cases `κ = 0` (`N ≤ S²`) and `S = 3, κ = 1` (`N ≤ 15`). |
+| | `case_one` | Case (I): from `M (X - n₀) ≤ X²/(pq) - n₀` to `M pq ≤ X + n₀²`. |
+| | `sum_sq`, `sum_cube`, `fejer_sum`, `case_two_step`, `case_two_number` | Case (II): `Σ_{0<|k|<M} (1 - |k|/M) k² = M(M² - 1)/6`; from `M X/2 < 8π²M³/(3e'²)` to `e' < 4πM/√(3X)`; `4π√27 < 65.3`. |
 
 `SalemLean/Circulant.lean` also contains `CirculantStatement`: Theorem 17 of the third preprint (circulant
 polynomials with at most eight terms have `q ≤ 30` and a Salem number at least Lehmer's number) written as a
@@ -100,6 +107,14 @@ https://github.com/elezior/salem-words), which gives an equation for the eigenva
 open question for the exponent 2 to one kind of finite configurations of roots (two orbits; version 2 of that preprint). Lean checks the algebraic step of
 the equation, the form of the equation for two orbits and the numerical inequalities; the theorems of that preprint
 are not formalized.
+
+`SalemLean/ExponentTwo.lean` belongs to the eighth preprint (*Salem's construction with exponent at least two does
+not go below Lehmer's number*, 22 December 2026, https://github.com/elezior/salem-exponent-two), which proves the statement on two orbits left open by the seventh
+preprint and deduces that Salem's construction with an exponent at least 2 never gives a number below Lehmer's
+number. (That statement was first announced by S. Chen, doi:10.5281/zenodo.25412357, by a different argument; the
+eighth preprint gives an independent proof.) Lean checks the numerical inequalities and the algebraic steps of
+the proof of the theorem on two orbits. The file also contains `MainStatement`: the main theorem written as a
+proposition. It is a definition: neither it nor the theorem on two orbits is formalized.
 
 ## The theorem on exponents at least three: stated, not proved, in Lean
 
