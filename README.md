@@ -83,6 +83,8 @@ polynomial of `P`. Their roots `τ > 1` are Salem numbers.
 | | `case_one` | Case (I): from `M (X - n₀) ≤ X²/(pq) - n₀` to `M pq ≤ X + n₀²`. |
 | | `sum_sq`, `sum_cube`, `fejer_sum`, `case_two_step`, `case_two_number` | Case (II): `Σ_{0<\|k\|<M} (1 - \|k\|/M) k² = M(M² - 1)/6`; from `M X/2 < 8π²M³/(3e'²)` to `e' < 4πM/√(3X)`; `4π√27 < 65.3`. |
 | | `box_identity`, `box_bound`, `box_number` | The elementary bound of Section 6 (check of the search trees in low degree, without the trees): `\|y - α\|² - \|1 - y α\|² = (y² - 1)(1 - \|α\|²)`; `y² (θ - y) ≤ θ y - 1` with `y > 1` gives `θ ≤ y + 1 + 1/y`; `13/10 + 1 + 10/13 = 399/130`. |
+| `SalemLean/ExponentOne.lean` | `fam_first`, `fam_second`, `family_identity`, `family_const` | For the polynomials `P_k = zⁿ A + B` (`k = n + 10`) of Example 8 of the ninth preprint, with `P_k^* = A^* + z^(n+2) B^*`: `z P_k - P_k^* = (z^(n+1) - 1) L`, where `L` is Lehmer's polynomial (so the exponent 1 of `P_k` gives Lehmer's number); and `P_k(0) = -1`. |
+| | `trace44`, `trace40`, `trace46` | The minimal polynomials of the Salem numbers `1.285199...` (degree 44), `1.292418...` (degree 40), `1.292900...` (degree 46) are `zⁿ R(z + 1/z)` for the trace polynomials `traceR44`, `traceR40`, `traceR46` (written as `Σ r_k z^(n-k) (z² + 1)^k`). |
 
 `SalemLean/Circulant.lean` also contains `CirculantStatement`: Theorem 17 of the third preprint (circulant
 polynomials with at most eight terms have `q ≤ 30` and a Salem number at least Lehmer's number) written as a
@@ -117,6 +119,23 @@ number. (That statement was first announced by S. Chen, doi:10.5281/zenodo.25412
 eighth preprint gives an independent proof.) Lean checks the numerical inequalities and the algebraic steps of
 the proof of the theorem on two orbits. The file also contains `MainStatement`: the main theorem written as a
 proposition. It is a definition: neither it nor the theorem on two orbits is formalized.
+
+`SalemLean/ExponentOne.lean` belongs to the ninth preprint (*Salem's construction with exponent one: reflections
+hidden in the lattice of a pair*, 22 December 2026, [doi:10.5281/zenodo.25514173](https://doi.org/10.5281/zenodo.25514173),
+https://github.com/elezior/salem-exponent-one). Lean checks the identity of the family of Example 8 of that
+preprint and the relation between three Salem polynomials and their trace polynomials. The file also contains
+two **open questions** written as propositions; they are definitions, neither proved nor disproved:
+
+- `LevelTwoQuestion`: for a Pisot polynomial `P` with `P(0) = ±1`, is every real root `σ > 1` of
+  `z P + P(0) P^*` at least Lehmer's number? (The exponent 1 with a unit Pisot polynomial; for the exponents at
+  least 2 the answer is yes by the preprints quoted above; for the exponent 1 without restriction on `P(0)` the
+  question is Lehmer's problem for Salem numbers. By `family_identity` the bound would be attained.)
+- `MirrorQuestion`: does one of the three Salem numbers above carry a probability measure with integral
+  moments, that is, is there a finite set `J` and a monic integer polynomial `h` of degree `deg p - 1` with
+  `h(y) p'(y) > 0` at every root `y` of `p = R ∏_{j ∈ J} Ψ_j`, where `Ψ_j` is the minimal polynomial of
+  `2 cos(2π/j)`? (By the preprint such a measure is the same thing as a lattice in which the axis of an isometry
+  with this Salem number crosses the mirror of a root; a search with all the `Ψ_j` of degree at most 3 finds
+  none.)
 
 ## The theorem on exponents at least three: stated, not proved, in Lean
 
