@@ -110,7 +110,8 @@ the equation, the form of the equation for two orbits and the numerical inequali
 are not formalized.
 
 `SalemLean/ExponentTwo.lean` belongs to the eighth preprint (*Salem's construction with exponent at least two does
-not go below Lehmer's number*, 22 December 2026, https://github.com/elezior/salem-exponent-two), which proves the statement on two orbits left open by the seventh
+not go below Lehmer's number*, 22 December 2026, [doi:10.5281/zenodo.25512688](https://doi.org/10.5281/zenodo.25512688),
+https://github.com/elezior/salem-exponent-two), which proves the statement on two orbits left open by the seventh
 preprint and deduces that Salem's construction with an exponent at least 2 never gives a number below Lehmer's
 number. (That statement was first announced by S. Chen, doi:10.5281/zenodo.25412357, by a different argument; the
 eighth preprint gives an independent proof.) Lean checks the numerical inequalities and the algebraic steps of

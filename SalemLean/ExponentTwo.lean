@@ -4,7 +4,7 @@ import Mathlib
 # Salem's construction with exponent at least two: the numbers and the algebra of the two-orbit theorem
 
 Companion to the preprint: T. A. Salem, *Salem's construction with exponent at least two does not go below
-Lehmer's number* (22 December 2026), https://github.com/elezior/salem-exponent-two.
+Lehmer's number* (22 December 2026), doi:10.5281/zenodo.25512688, https://github.com/elezior/salem-exponent-two.
 
 In that preprint, Theorem 4 (two orbits) is proved by four lemmas and a discussion of cases, with the numbers
 `r = 203/200` and `l₀ = log r`.  This file contains, checked by the Lean kernel, the numerical inequalities and
