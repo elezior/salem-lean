@@ -23,6 +23,9 @@ the algebraic steps of that proof, and a formal statement of the main theorem.
 * Case (I): `case_one`.
 * Case (II): `sum_sq`, `sum_cube`, `fejer_sum` (`Σ_{0<|k|<M} (1 - |k|/M) k² = M (M² - 1)/6`), `case_two_step`,
   `case_two_number` (`4 π √27 < 65.3`).
+* The elementary bound of Section 6 (a check of the search trees in low degree): `box_identity`
+  (`|y - α|² - |1 - y α|² = (y² - 1)(1 - |α|²)`), `box_bound` (`y² (θ - y) ≤ θ y - 1` gives `θ ≤ y + 1 + 1/y`),
+  `box_number`.
 * `MainStatement`: the statement of Theorem 1 of the preprint, as a proposition.
 
 **Not** formalised: the theorems of the preprint.  `MainStatement` is a definition; it is not proved here.
@@ -247,6 +250,32 @@ theorem case_two_number : 4 * Real.pi * Real.sqrt 27 < 653 / 10 := by
     exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
   have hs0 : 0 ≤ Real.sqrt 27 := Real.sqrt_nonneg _
   nlinarith
+
+/-! ## The elementary bound of the check without the tree (Section 6 of the preprint) -/
+
+/-- For a real `y` and a complex `α`: `|y - α|² - |1 - y α|² = (y² - 1)(1 - |α|²)`. -/
+theorem box_identity (y : ℝ) (α : ℂ) :
+    Complex.normSq ((y : ℂ) - α) - Complex.normSq (1 - (y : ℂ) * α) =
+      (y ^ 2 - 1) * (1 - Complex.normSq α) := by
+  simp only [Complex.normSq_apply, Complex.sub_re, Complex.sub_im, Complex.ofReal_re, Complex.ofReal_im,
+    Complex.mul_re, Complex.mul_im, Complex.one_re, Complex.one_im]
+  ring
+
+/-- If `y > 1` and `y² (θ - y) ≤ θ y - 1`, then `θ ≤ y + 1 + 1/y`. -/
+theorem box_bound {θ y : ℝ} (hy : 1 < y) (h : y ^ 2 * (θ - y) ≤ θ * y - 1) : θ ≤ y + 1 + 1 / y := by
+  have hy0 : 0 < y := by linarith
+  have h1 : (y - 1) * (θ * y) ≤ (y - 1) * (y ^ 2 + y + 1) := by nlinarith
+  have h2 : θ * y ≤ y ^ 2 + y + 1 := le_of_mul_le_mul_left h1 (by linarith)
+  have h3 : (y + 1 + 1 / y) * y = y ^ 2 + y + 1 := by
+    field_simp
+  have h4 : θ * y ≤ (y + 1 + 1 / y) * y := by
+    rw [h3]
+    exact h2
+  exact le_of_mul_le_mul_right h4 hy0
+
+/-- The bound for `β = 13/10`: `13/10 + 1 + 10/13 = 399/130`, and the limit value `3` is smaller. -/
+theorem box_number : (13 / 10 : ℚ) + 1 + 1 / (13 / 10) = 399 / 130 ∧ (3 : ℚ) < 399 / 130 := by
+  norm_num
 
 /-! ## The statement of the main theorem -/
 

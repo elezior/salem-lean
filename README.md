@@ -81,7 +81,8 @@ polynomial of `P`. Their roots `τ > 1` are Salem numbers.
 | | `pow_65_gt`, `pow_9_gt`, `dense_G`, `dense_ratio`, `dense_square`, `tanh_one`, `tanh_two`, `mobius_mono`, `dense_first`, `dense_second` | The numbers of the dense case: `r^65 > 2.63`, `r^9 > 1.1433`, `(203/3)(1 - 1/2.63) > 41.9`, `10.62/41.9 < 0.254`, `(1 - 0.254)² > 0.556`, and `0.556 · tanh · tanh > 9/40600` in the two cases of the proof. |
 | | `few_points_quad`, `few_points_algebra`, `few_points_zero`, `few_points_three` | The algebra of Lemma 10 (few points): `x² ≤ (κ - S)x + Sκ` on `[-S, κ]`, the division by `S`, and the cases `κ = 0` (`N ≤ S²`) and `S = 3, κ = 1` (`N ≤ 15`). |
 | | `case_one` | Case (I): from `M (X - n₀) ≤ X²/(pq) - n₀` to `M pq ≤ X + n₀²`. |
-| | `sum_sq`, `sum_cube`, `fejer_sum`, `case_two_step`, `case_two_number` | Case (II): `Σ_{0<|k|<M} (1 - |k|/M) k² = M(M² - 1)/6`; from `M X/2 < 8π²M³/(3e'²)` to `e' < 4πM/√(3X)`; `4π√27 < 65.3`. |
+| | `sum_sq`, `sum_cube`, `fejer_sum`, `case_two_step`, `case_two_number` | Case (II): `Σ_{0<\|k\|<M} (1 - \|k\|/M) k² = M(M² - 1)/6`; from `M X/2 < 8π²M³/(3e'²)` to `e' < 4πM/√(3X)`; `4π√27 < 65.3`. |
+| | `box_identity`, `box_bound`, `box_number` | The elementary bound of Section 6 (check of the search trees in low degree, without the trees): `\|y - α\|² - \|1 - y α\|² = (y² - 1)(1 - \|α\|²)`; `y² (θ - y) ≤ θ y - 1` with `y > 1` gives `θ ≤ y + 1 + 1/y`; `13/10 + 1 + 10/13 = 399/130`. |
 
 `SalemLean/Circulant.lean` also contains `CirculantStatement`: Theorem 17 of the third preprint (circulant
 polynomials with at most eight terms have `q ≤ 30` and a Salem number at least Lehmer's number) written as a
